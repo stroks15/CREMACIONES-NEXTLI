@@ -910,6 +910,62 @@
 @media(min-width:861px){
   .nextli-header-inner{padding-left:28px;padding-right:28px}
 }
+</style>
+<style id="nextli-mejora-movil">
+/* NEXTLI · Mejora móvil (390 px). No elimina nada: solo ajusta lo que tapaba
+   contenido y añade la franja de servicios + «Cómo funciona» en la vista de
+   inicio. Las clases nuevas usan el prefijo inicio-* para no interferir con
+   el CMS, que actualiza .svc-grid con querySelector. */
+.inicio-servicios{background:var(--navy);color:var(--on-navy);padding:64px 0}
+.inicio-servicios .section-head{margin-bottom:36px}
+.inicio-svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.inicio-svc-card{background:linear-gradient(180deg,var(--navy-2),var(--navy-3));border:1px solid rgba(212,175,55,.16);border-radius:var(--radius);padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+.inicio-svc-card .tag{color:var(--gold-soft);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.inicio-svc-card h3{margin:0;font-size:20px;color:var(--on-navy)}
+.inicio-svc-card p{margin:0;color:var(--on-navy-dim);font-size:13.8px;line-height:1.7}
+.inicio-svc-card .price{margin-top:auto;padding-top:12px;border-top:1px dashed rgba(212,175,55,.25);font-size:14px;color:var(--on-navy-dim)}
+.inicio-svc-card .price b{color:var(--gold-soft);font-size:16px}
+.inicio-svc-card .go{margin-top:4px;text-align:center;background:transparent;border:1px solid var(--gold);color:var(--gold-soft);padding:11px;border-radius:999px;font-weight:600;font-size:13.5px;text-decoration:none}
+.inicio-svc-card .go:hover{background:var(--gold);color:var(--navy)}
+.inicio-servicios-mas{text-align:center;margin:28px 0 0}
+.inicio-servicios-mas a{color:var(--gold-soft);font-size:14px;font-weight:600;text-decoration:none}
+.inicio-pasos{background:var(--cream);padding:64px 0}
+.inicio-pasos .section-head{margin-bottom:36px}
+.inicio-pasos .section-head p{color:var(--ink-soft)}
+.inicio-pasos-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.inicio-pasos-grid li{background:#fff;border:1px solid rgba(11,25,44,.07);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px}
+.inicio-pasos-grid .paso-num{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold-soft);font-weight:700;font-size:18px;margin-bottom:14px}
+.inicio-pasos-grid h3{margin:0 0 8px;color:var(--navy);font-size:19px}
+.inicio-pasos-grid p{margin:0;color:var(--ink-soft);font-size:14px;line-height:1.7}
+.inicio-pasos-cta{text-align:center;margin-top:32px}
+@media(max-width:960px){.inicio-svc-grid,.inicio-pasos-grid{grid-template-columns:1fr}}
+@media(max-width:860px){
+  /* 1 · «Instalar NEXTLI» en móvil: círculo compacto con el logo (sin texto),
+     arriba de la barra inferior. El pie gana aire para que el copyright nunca
+     quede debajo de él ni de la barra. */
+  .pwa-install{right:12px;bottom:78px;width:46px;height:46px;padding:0;justify-content:center;border-radius:50%}
+  .pwa-install span{display:none}
+  .pwa-install .pwa-icon{width:30px;height:30px}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  footer{padding-bottom:72px}
+  /* 5 · El mapa respira a lo ancho y el enlace «Condiciones» de Google deja
+     de quedar recortado en el borde derecho. */
+  .footer-grid>div{min-width:0}
+  .map-frame iframe{height:260px}
+}
+@media(max-width:720px){
+  /* 3 + 4 · Hero más bajo en móvil y sin el titular incrustado: el escenario
+     pasa a panorámico (21/10) y muestra solo la parte inferior de la portada
+     (urnas y marcos), donde no hay texto. El titular real (h1) se queda. */
+  .hero{padding:48px 0 56px}
+  .hero p.sub{margin-bottom:24px}
+  .hero-showcase-stage{aspect-ratio:21/10}
+  .hero-showcase-img.cover{object-position:center bottom}
+  /* 2 · Barra inferior: texto legible (12 px) en una sola línea. */
+  .app-bottom-nav button{font-size:12px;padding:8px 2px 7px}
+  .app-bottom-nav button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .app-bottom-nav button svg{width:20px;height:20px}
+}
 </style></head>
 <body>
 <header id="siteHeader" class="nextli-header">
@@ -972,6 +1028,58 @@
           <div><h4>Sensibilidad tanatológica</h4><p>Asesoría constante y cercana durante tu proceso de duelo.</p></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="inicio-servicios" id="servicios-inicio" aria-label="Nuestros servicios">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow on-navy">Servicios</p>
+      <h2>Nuestros servicios</h2>
+      <p>Tres formas de acompañar la despedida, con la misma dedicación y respeto en cada una.</p>
+    </div>
+    <div class="inicio-svc-grid">
+      <article class="inicio-svc-card">
+        <span class="tag">Individual</span>
+        <h3>Cremación Individual</h3>
+        <p>Recuperación del 100% de las cenizas, con fotografía testigo del proceso, urna a elegir y certificado impreso.</p>
+        <div class="price">Desde <b>$1,750 MXN</b> según tamaño y urna</div>
+        <a class="go" href="https://nextli-personaliza-despedida.vercel.app/">Personalizar Despedida</a>
+      </article>
+      <article class="inicio-svc-card">
+        <span class="tag">Comunitaria</span>
+        <h3>Cremación sin Recuperación</h3>
+        <p>Integración ecológica (abono / composta) y certificado digital enviado por correo. Una opción consciente y económica.</p>
+        <div class="price">Chico $800 · Mediano $850 · Grande $1,100 MXN</div>
+        <a class="go" href="https://nextli-personaliza-despedida.vercel.app/">Personalizar Despedida</a>
+      </article>
+      <article class="inicio-svc-card">
+        <span class="tag">Disponible las 24 horas</span>
+        <h3>Eutanasia Asistida</h3>
+        <p>Atención las 24 horas en clínica Salud Animal, con acompañamiento cercano en cada momento.</p>
+        <div class="price">De <b>$600 a $2,500 MXN</b> según peso</div>
+        <a class="go" href="https://wa.me/525521889698?text=Hola%20NEXTLI%2C%20necesito%20informaci%C3%B3n%20sobre%20el%20servicio%20de%20eutanasia%20asistida." target="_blank" rel="noopener">Solicitar por WhatsApp</a>
+      </article>
+    </div>
+    <p class="inicio-servicios-mas"><a href="#servicios" data-route="servicios">Ver todos los servicios y detalles →</a></p>
+  </div>
+</section>
+
+<section class="inicio-pasos" id="como-funciona" aria-label="Cómo funciona">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Cómo funciona</p>
+      <h2>Una despedida con calma, en tres pasos</h2>
+      <p>Te acompañamos con respeto en cada paso, sin prisas.</p>
+    </div>
+    <ol class="inicio-pasos-grid">
+      <li><span class="paso-num">1</span><h3>Personaliza su despedida</h3><p>Elige el servicio, la urna y los detalles en el configurador, a tu ritmo.</p></li>
+      <li><span class="paso-num">2</span><h3>Nosotros nos encargamos</h3><p>Recolección y entrega a domicilio, con fotografía testigo en cada cremación individual.</p></li>
+      <li><span class="paso-num">3</span><h3>Recíbelo en casa</h3><p>Entrega en 24–36 horas hábiles, con su urna a elegir y certificado impreso.</p></li>
+    </ol>
+    <div class="inicio-pasos-cta">
+      <a class="btn btn-primary" href="https://nextli-personaliza-despedida.vercel.app/">🐾 Personaliza tu despedida</a>
     </div>
   </div>
 </section>
@@ -1416,7 +1524,7 @@
   </div>
 </footer>
 
-<nav class="app-bottom-nav" id="appBottomNav" aria-label="Navegación principal"><button type="button" data-route="inicio" onclick="location.hash='#nosotros'"><span>⌂</span><span>Inicio</span></button><button type="button" data-open-guia class="app-nav-cta"><span>♡</span><span>Lee nuestra guía de despedida</span></button><button type="button" data-open-config class="app-nav-cta"><span>♡</span><span>Personaliza tu despedida</span></button></nav>
+<nav class="app-bottom-nav" id="appBottomNav" aria-label="Navegación principal"><button type="button" data-route="inicio" onclick="location.hash='#nosotros'"><span>⌂</span><span>Inicio</span></button><button type="button" data-open-guia class="app-nav-cta"><span>♡</span><span>Guía de despedida</span></button><button type="button" data-open-config class="app-nav-cta"><span>♡</span><span>Personalizar</span></button></nav>
 
 
 <button class="pwa-install" id="pwaInstallBtn" type="button" aria-label="Instalar NEXTLI">
